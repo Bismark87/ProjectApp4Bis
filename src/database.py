@@ -124,7 +124,7 @@ class ExpenseDatabase:
                 """
             )
 
-        rows = cursor.fetchall()
+            rows = cursor.fetchall()
 
             expenses = []
 
