@@ -124,4 +124,24 @@ class ExpenseDatabase:
                 """
             )
 
-           
+           rows = cursor.fetchall()
+
+            expenses = []
+
+            for row in rows:
+
+                expense = Expense(
+                    str(row[1]),
+                    row[2],
+                    row[3],
+                    row[4],
+                    row[0]
+                )
+
+                expenses.append(expense)
+
+            return expenses
+
+        finally:
+            cursor.close()
+            connection.close()
