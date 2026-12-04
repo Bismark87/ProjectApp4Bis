@@ -26,4 +26,21 @@ def filter_expenses(expenses, start_date="", end_date="", category=""):
 
     results = []
 
-    
+    for expense in expenses:
+
+        date_matches = True
+        category_matches = True
+
+        if start_date and expense.date < start_date:
+            date_matches = False
+
+        if end_date and expense.date > end_date:
+            date_matches = False
+
+        if category and expense.category.lower() != category.lower():
+            category_matches = False
+
+        if date_matches and category_matches:
+            results.append(expense)
+
+    return results
